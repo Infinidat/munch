@@ -339,7 +339,7 @@ class DefaultMunch(Munch):
         return type(self).fromDict(self, default=self.__default__)
 
     def __repr__(self):
-        return f'{type(self).__name__}({self.__undefined__!r}, {dict.__repr__(self)})'
+        return f'{type(self).__name__}({self.__default__!r}, {dict.__repr__(self)})'
 
 
 class DefaultFactoryMunch(Munch):

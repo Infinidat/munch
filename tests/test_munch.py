@@ -307,6 +307,16 @@ def test_repr_default():
     assert "'ponies': 'are pretty!'" in repr(b)
 
 
+@pytest.mark.parametrize("default", [None, 0, "fallback"])
+def test_repr_default_with_undefined_key(default):
+    value = DefaultMunch(default, {"__undefined__": "shadow"})
+
+    assert repr(value) == f"DefaultMunch({default!r}, {{'__undefined__': 'shadow'}})"
+    restored = eval(repr(value))  # pylint: disable=eval-used
+    assert restored == value
+    assert restored.__default__ == default
+
+
 def test_getattr_default_factory():
     b = DefaultFactoryMunch(lambda: None, bar='baz', lol={})
     assert b.foo is None
